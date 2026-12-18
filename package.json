@@ -1,0 +1,27 @@
+{
+  "name": "gunvaar",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --include 'shared/**' server/index.ts",
+    "build": "tsc --noEmit && vite build && esbuild server/index.ts --bundle --platform=node --format=esm --external:vite --external:ws --outfile=dist/server.js",
+    "start": "NODE_ENV=production node dist/server.js",
+    "test": "tsx --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@fontsource/saira-semi-condensed": "^5.3.1",
+    "@fontsource/saira-stencil-one": "^5.3.1",
+    "three": "^0.187.0",
+    "ws": "^8.23.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.4"
+  }
+}
